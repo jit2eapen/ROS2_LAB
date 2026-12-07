@@ -63,9 +63,9 @@ data_files=[
 
 Keep the `entry_points` from the `python/` README (`talker` and `listener`).
 
-### Step 3 – Edit `package.xml`
+### Step 3 – Edit `package.xml` (optional)
 
-Add this next to the other `<exec_depend>` lines:
+You can skip this step. The launch runs without it on a normal ROS 2 Jazzy install. Adding it is good practice, because it lets `rosdep` install the launch tools on a machine that doesn't have them:
 
 ```xml
 <exec_depend>ros2launch</exec_depend>
@@ -104,7 +104,9 @@ install(DIRECTORY
   DESTINATION share/${PROJECT_NAME}/)
 ```
 
-### Step 3 – Edit `package.xml`
+### Step 3 – Edit `package.xml` (optional)
+
+You can skip this step, as for Python. Adding it is good practice:
 
 ```xml
 <exec_depend>ros2launch</exec_depend>
