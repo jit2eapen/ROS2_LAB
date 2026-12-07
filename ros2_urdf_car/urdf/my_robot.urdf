@@ -145,7 +145,6 @@
     <axis xyz="0 1 0"/>
   </joint>
 
-  <!-- FIXED: rare → rear -->
   <joint name="joint-chassis-rear-right-wheel" type="continuous">
     <parent link="chassis-link"/>
     <child link="rear-right-wheel-link"/>
@@ -153,7 +152,6 @@
     <axis xyz="0 1 0"/>
   </joint>
 
-  <!-- FIXED: rare → rear -->
   <joint name="joint-chassis-rear-left-wheel" type="continuous">
     <parent link="chassis-link"/>
     <child link="rear-left-wheel-link"/>
