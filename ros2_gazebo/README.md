@@ -9,7 +9,7 @@
 | File | What it is |
 | --- | --- |
 | `worlds/custom_world.sdf` | The world: a 5 m × 5 m room with four walls and one obstacle box |
-| `urdf/my_robot.urdf.xacro` | The robot: a box body with a lidar, a camera and an IMU |
+| `urdf/my_robot.urdf` | The robot: a box body with a lidar, a camera and an IMU |
 | `launch/my_robot_gazebo.launch.py` | Starts Gazebo with the world, publishes and spawns the robot, and starts the topic bridge |
 | `package.xml` | Package name, version and dependencies |
 | `CMakeLists.txt` | Installs the `launch`, `urdf` and `worlds` folders |
@@ -48,8 +48,32 @@ sudo apt install \
 | --- | --- |
 | `ros-jazzy-ros-gz` | Gazebo Harmonic plus the ROS 2 connection: `ros_gz_sim` (start Gazebo, spawn robots) and `ros_gz_bridge` (topic bridge) |
 | `ros-jazzy-robot-state-publisher` | Publishes the robot model on `/robot_description` |
-| `ros-jazzy-xacro` | Reads `.urdf.xacro` files |
+| `ros-jazzy-xacro` | Macros for URDF files (`.urdf.xacro`), for bigger robots later |
 | `ros-jazzy-joint-state-publisher-gui` | Joint sliders, for robots with movable joints |
+
+### Enable the dedicated GPU (DRI_PRIME)
+
+Add the following line to your `.bashrc` file to enable the dedicated GPU.
+
+1. Open `.bashrc`:
+
+   ```bash
+   gedit ~/.bashrc
+   ```
+
+2. Add the following line at the end of the file:
+
+   ```bash
+   export DRI_PRIME=1
+   ```
+
+3. Reload the configuration:
+
+   ```bash
+   source ~/.bashrc
+   ```
+
+`DRI_PRIME=1` forces applications to run using the dedicated GPU instead of the integrated GPU (useful for hybrid GPU systems).
 
 ---
 
@@ -116,7 +140,7 @@ To add your own obstacle, copy the `obstacle_box` model, give it a new `name`, a
 
 ---
 
-## Step 4 – The robot (`urdf/my_robot.urdf.xacro`)
+## Step 4 – The robot (`urdf/my_robot.urdf`)
 
 ```
 base_link            box 0.3 × 0.2 × 0.1 m, 1 kg, blue
@@ -246,7 +270,7 @@ ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_robot
 cd my_robot
 mkdir launch urdf worlds
 gedit worlds/custom_world.sdf
-gedit urdf/my_robot.urdf.xacro
+gedit urdf/my_robot.urdf
 gedit launch/my_robot_gazebo.launch.py
 gedit package.xml              # replace everything with package.xml from this folder
 gedit CMakeLists.txt           # replace everything with CMakeLists.txt from this folder
@@ -261,7 +285,7 @@ my_robot/
 ├── launch/
 │   └── my_robot_gazebo.launch.py
 ├── urdf/
-│   └── my_robot.urdf.xacro
+│   └── my_robot.urdf
 └── worlds/
     └── custom_world.sdf
 ```
