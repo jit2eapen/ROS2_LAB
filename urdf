@@ -1,3 +1,12 @@
+sudo apt update
+sudo apt install ros-jazzy-rviz2 
+sudo apt install ros-jazzy-joint-state-publisher
+sudo apt install ros-jazzy-robot-state-publisher 
+sudo apt install ros-jazzy-xacro
+
+
+
+
 from setuptools import setup
 
 package_name = 'my_robot_description'
@@ -22,3 +31,33 @@ setup(
     tests_require=['pytest'],
     entry_points={},
 )
+
+
+ADD to setup.py
+
+
+
+
+ <depend>rviz2</depend>
+  <depend>joint_state_publisher</depend>
+  <depend>robot_state_publisher</depend>
+
+ADD TO package.xml
+
+
+<?xml version="1.0"?>
+<robot name="myfirst">
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder length="0.6" radius="0.2"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.1 0.1 0.8 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+</robot>
+

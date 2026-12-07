@@ -15,9 +15,10 @@ class MinimalPublisher(Node):
 
     def timer_callback(self):
         msg = Twist()
+        #msg.data = 'Hello World: %d' % self.i
         msg.linear.x = 0.5
         msg.angular.z = 0.4
-
+                
         self.publisher_.publish(msg)
         self.get_logger().info('Publishing: "%s"' % msg.linear)
         self.i += 1

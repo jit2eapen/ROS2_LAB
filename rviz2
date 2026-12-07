@@ -1,7 +1,21 @@
+sudo apt update
+sudo apt install ros-jazzy-rviz2 \
+                 ros-jazzy-rclpy \
+                 ros-jazzy-visualization-msgs \
+                 ros-jazzy-geometry-msgs \
+                 ros-jazzy-interactive-markers
+
+****install
+
+<depend> visualization_msgs</depend> 
+<depend>geometry_msgs </depend>
+<depend>interactive_markers</depend>
+
+*** add to package.xml****
+
 import rclpy
 from rclpy.node import Node
 from visualization_msgs.msg import Marker
-
 
 class BasicShapes(Node):
     def __init__(self):
@@ -30,7 +44,6 @@ class BasicShapes(Node):
         self.publisher_.publish(marker)
         self.get_logger().info("Publishing a marker")
 
-
 def main(args=None):
     rclpy.init(args=args)
     node = BasicShapes()
@@ -38,6 +51,26 @@ def main(args=None):
     node.destroy_node()
     rclpy.shutdown()
 
-
 if __name__ == '__main__':
     main()
+
+********marker******basic shapes
+
+
+
+    data_files=[
+        ('share/ament_index/resource_index/packages',
+            ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+    ],
+
+
+    entry_points={
+        'console_scripts': [
+            'basic_shapes = my_marker_pkg.basic_shapes:main',
+            
+        ],
+    },
+
+****setup.py*****
+
