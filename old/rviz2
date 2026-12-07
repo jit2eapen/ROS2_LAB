@@ -1,0 +1,76 @@
+sudo apt update
+sudo apt install ros-jazzy-rviz2 \
+                 ros-jazzy-rclpy \
+                 ros-jazzy-visualization-msgs \
+                 ros-jazzy-geometry-msgs \
+                 ros-jazzy-interactive-markers
+
+****install
+
+<depend> visualization_msgs</depend> 
+<depend>geometry_msgs </depend>
+<depend>interactive_markers</depend>
+
+*** add to package.xml****
+
+import rclpy
+from rclpy.node import Node
+from visualization_msgs.msg import Marker
+
+class BasicShapes(Node):
+    def __init__(self):
+        super().__init__('basic_shapes')
+        self.publisher_ = self.create_publisher(Marker, 'visualization_marker', 10)
+        self.timer = self.create_timer(1.0, self.timer_callback)
+        self.shape_type = Marker.CUBE  # Change to SPHERE, ARROW, CYLINDER
+
+    def timer_callback(self):
+        marker = Marker()
+        marker.header.frame_id = "map"
+        marker.header.stamp = self.get_clock().now().to_msg()
+        marker.ns = "basic_shapes"
+        marker.id = 0
+        marker.type = self.shape_type
+        marker.action = Marker.ADD
+
+        marker.pose.orientation.w = 1.0
+        marker.scale.x = 1.0
+        marker.scale.y = 1.0
+        marker.scale.z = 1.0
+
+        marker.color.a = 1.0
+        marker.color.g = 1.0  # Green
+
+        self.publisher_.publish(marker)
+        self.get_logger().info("Publishing a marker")
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = BasicShapes()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+
+********marker******basic shapes
+
+
+
+    data_files=[
+        ('share/ament_index/resource_index/packages',
+            ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+    ],
+
+
+    entry_points={
+        'console_scripts': [
+            'basic_shapes = my_marker_pkg.basic_shapes:main',
+            
+        ],
+    },
+
+****setup.py*****
+

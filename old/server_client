@@ -1,0 +1,31 @@
+cd src
+ros2 pkg create --build-type ament_cmake  third --dependencies rclcpp example_interfaces
+cd third
+cd src
+gedit server.cpp
+gedit client.cpp
+cd ..
+gedit  CMakelists.txt(add executable and install targets)
+cd  ~/jittu_ws
+colcon build
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+ros2 run third server
+ros2 run third client 2 3
+
+===================================================================================================
+
+ros2 pkg create --build-type ament_python  fourth --dependencies rclpy example_interfaces
+cd third
+cd src
+gedit server.py
+gedit client.py
+cd ..
+gedit  setup.py(add entry points)
+cd  ~/jittu_ws
+colcon build
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+ros2 run fourth server
+ros2 run third client 5 8
+
