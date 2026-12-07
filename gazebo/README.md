@@ -1,6 +1,8 @@
+# Gazebo Harmonic: custom world and robot sensors
 
+**Aim:** Build a custom SDF world in Gazebo Harmonic, spawn a robot with lidar, camera and IMU sensors, bridge the sensor data to ROS 2 Jazzy topics, and view it in RViz2.
 
-
+---
 
 ## Step 1 — Install Required Packages
 
@@ -37,11 +39,13 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
 
 ---
 
-##  Step 3 — Custom World File
+## Step 3 — Custom World File
 
 **File:** `my_robot/worlds/custom_world.sdf`
 
-### 6.1 SDF header and world opening tag
+The complete world used in the lab (a 5 m × 5 m walled room with one obstacle box) is in [`worlds/custom_world.sdf`](worlds/custom_world.sdf). The snippets below explain each part.
+
+### 3.1 SDF header and world opening tag
 
 ```xml
 <?xml version="1.0" ?>
@@ -49,7 +53,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   <world name="custom_world">
 ```
 
-### 6.2 Physics settings
+### 3.2 Physics settings
 
 ```xml
     <physics name="1ms" type="ignored">
@@ -58,7 +62,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
     </physics>
 ```
 
-### 6.3 Required system plugins
+### 3.3 Required system plugins
 
 ```xml
     <plugin filename="gz-sim-physics-system"
@@ -73,7 +77,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
     </plugin>
 ```
 
-### 6.4 Lighting
+### 3.4 Lighting
 
 ```xml
     <light type="directional" name="sun">
@@ -84,7 +88,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
     </light>
 ```
 
-### 6.5 Ground plane
+### 3.5 Ground plane
 
 ```xml
     <model name="ground_plane">
@@ -104,7 +108,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
     </model>
 ```
 
-### 6.6 Example wall obstacle
+### 3.6 Example wall obstacle
 
 ```xml
     <model name="wall_1">
@@ -130,18 +134,18 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
 
 ---
 
-## 7. Step 4 — Robot URDF with Sensor Links
+## Step 4 — Robot URDF with Sensor Links
 
 **File:** `my_robot/urdf/my_robot.urdf.xacro`
 
-### 7.1 XML header and robot tag
+### 4.1 XML header and robot tag
 
 ```xml
 <?xml version="1.0"?>
 <robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 ```
 
-### 7.2 Base link
+### 4.2 Base link
 
 ```xml
   <link name="base_link">
@@ -162,7 +166,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   </link>
 ```
 
-### 7.3 Laser link
+### 4.3 Laser link
 
 ```xml
   <link name="laser_link">
@@ -181,7 +185,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   </link>
 ```
 
-### 7.4 Laser joint
+### 4.4 Laser joint
 
 ```xml
   <joint name="laser_joint" type="fixed">
@@ -191,7 +195,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   </joint>
 ```
 
-### 7.5 Camera link
+### 4.5 Camera link
 
 ```xml
   <link name="camera_link">
@@ -210,7 +214,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   </link>
 ```
 
-### 7.6 Camera joint
+### 4.6 Camera joint
 
 ```xml
   <joint name="camera_joint" type="fixed">
@@ -220,7 +224,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   </joint>
 ```
 
-### 7.7 IMU link
+### 4.7 IMU link
 
 ```xml
   <link name="imu_link">
@@ -235,7 +239,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   </link>
 ```
 
-### 7.8 IMU joint
+### 4.8 IMU joint
 
 ```xml
   <joint name="imu_joint" type="fixed">
@@ -245,7 +249,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   </joint>
 ```
 
-### 7.9 Gazebo — Lidar sensor plugin
+### 4.9 Gazebo — Lidar sensor plugin
 
 ```xml
   <gazebo reference="laser_link">
@@ -272,7 +276,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   </gazebo>
 ```
 
-### 7.10 Gazebo — Camera sensor plugin
+### 4.10 Gazebo — Camera sensor plugin
 
 ```xml
   <gazebo reference="camera_link">
@@ -296,7 +300,7 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
   </gazebo>
 ```
 
-### 7.11 Gazebo — IMU sensor plugin
+### 4.11 Gazebo — IMU sensor plugin
 
 ```xml
   <gazebo reference="imu_link">
@@ -324,11 +328,11 @@ gz sim ~/ros2_ws/src/my_robot/worlds/custom_world.sdf
 
 ---
 
-## 8. Step 5 — Launch File
+## Step 5 — Launch File
 
 **File:** `my_robot/launch/my_robot_gazebo.launch.py`
 
-### 8.1 Imports
+### 5.1 Imports
 
 ```python
 from launch import LaunchDescription
@@ -339,7 +343,7 @@ from ament_index_python.packages import get_package_share_directory
 import os
 ```
 
-### 8.2 Function definition and package path
+### 5.2 Function definition and package path
 
 ```python
 def generate_launch_description():
@@ -347,7 +351,7 @@ def generate_launch_description():
     pkg = get_package_share_directory('my_robot')
 ```
 
-### 8.3 Gazebo Harmonic launch action
+### 5.3 Gazebo Harmonic launch action
 
 ```python
     gz_sim = IncludeLaunchDescription(
@@ -363,7 +367,7 @@ def generate_launch_description():
     )
 ```
 
-### 8.4 Robot state publisher node
+### 5.4 Robot state publisher node
 
 ```python
     robot_description = open(
@@ -377,7 +381,7 @@ def generate_launch_description():
     )
 ```
 
-### 8.5 Spawn robot into Gazebo
+### 5.5 Spawn robot into Gazebo
 
 ```python
     spawn = Node(
@@ -394,7 +398,7 @@ def generate_launch_description():
     )
 ```
 
-### 8.6 Topic bridge — Gazebo → ROS2
+### 5.6 Topic bridge — Gazebo → ROS2
 
 ```python
     # Format: /topic@ROS2_msg_type@gz_msg_type
@@ -410,7 +414,7 @@ def generate_launch_description():
     )
 ```
 
-### 8.7 Return LaunchDescription
+### 5.7 Return LaunchDescription
 
 ```python
     return LaunchDescription([gz_sim, rsp, spawn, bridge])
@@ -418,7 +422,7 @@ def generate_launch_description():
 
 ---
 
-## 9. Step 6 — `package.xml`
+## Step 6 — `package.xml`
 
 ```xml
 <?xml version="1.0"?>
@@ -446,7 +450,7 @@ def generate_launch_description():
 
 ---
 
-## 10. Step 7 — `CMakeLists.txt`
+## Step 7 — `CMakeLists.txt`
 
 ```cmake
 cmake_minimum_required(VERSION 3.8)
@@ -464,7 +468,7 @@ ament_package()
 
 ---
 
-## 11. Step 8 — Build and Launch
+## Step 8 — Build and Launch
 
 ### Build the package
 
@@ -487,7 +491,7 @@ ros2 launch my_robot my_robot_gazebo.launch.py
 
 ---
 
-## 12. Step 9 — Verify Sensor Topics
+## Step 9 — Verify Sensor Topics
 
 ### List all active topics
 
@@ -547,7 +551,7 @@ In RViz2:
 
 ---
 
-## 13. Common Errors and Fixes
+## Common Errors and Fixes
 
 | Error | Cause | Fix |
 |---|---|---|
@@ -560,13 +564,13 @@ In RViz2:
 
 ---
 
-## 14. Result / Observation
+## Result / Observation
 
 The robot was successfully launched in the Gazebo Harmonic custom SDF world. Lidar, Camera, and IMU sensors produced simulated data bridged to ROS2 topics via `ros_gz_bridge`. Data was verified using `ros2 topic echo` and visualised in RViz2, confirming correct sensor integration for ROS2 Jazzy.
 
 ---
 
-## 15. References
+## References
 
 - [ROS2 Jazzy Documentation](https://docs.ros.org/en/jazzy/)
 - [Gazebo Harmonic Documentation](https://gazebosim.org/docs/harmonic/)
