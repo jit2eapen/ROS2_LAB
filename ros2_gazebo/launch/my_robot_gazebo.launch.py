@@ -23,7 +23,7 @@ def generate_launch_description():
     )
 
     robot_description = open(
-        os.path.join(pkg, 'urdf', 'my_robot.urdf.xacro')
+        os.path.join(pkg, 'urdf', 'my_robot.urdf')
     ).read()
 
     rsp = Node(
