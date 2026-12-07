@@ -4,7 +4,7 @@
 
 1. Describe a simple robot in **URDF** (Unified Robot Description Format).
 2. Publish it with `robot_state_publisher` and view it in RViz2.
-3. Extend the model with a second link and a joint.
+3. Change the model's shape, size and colour.
 
 | File | What it is |
 | --- | --- |
@@ -188,40 +188,6 @@ Edit `urdf/my_robot.urdf`, rebuild (C5), and launch again.
 | Colour | `<color rgba="0.8 0.1 0.1 1.0"/>` | Red |
 | See-through | `<color rgba="0.1 0.1 0.8 0.5"/>` | Half transparent |
 
-### D1. Add a second link and a joint
-
-Paste this inside `<robot>`, after `base_link`, to put a red box on top of the cylinder:
-
-```xml
-  <link name="top_link">
-    <visual>
-      <geometry>
-        <box size="0.3 0.3 0.1"/>
-      </geometry>
-      <material name="red">
-        <color rgba="0.8 0.1 0.1 1.0"/>
-      </material>
-    </visual>
-  </link>
-
-  <joint name="base_to_top" type="fixed">
-    <parent link="base_link"/>
-    <child link="top_link"/>
-    <origin xyz="0 0 0.35" rpy="0 0 0"/>
-  </joint>
-```
-
-| Part | What it does |
-| --- | --- |
-| `<joint type="fixed">` | The two links are locked together |
-| `<parent>` / `<child>` | `top_link` is attached to `base_link` |
-| `<origin xyz="0 0 0.35">` | `top_link` sits 0.35 m above the centre of `base_link`: half the cylinder (0.3 m) plus half the box (0.05 m) |
-| `rpy="0 0 0"` | Roll, pitch, yaw rotation in radians. None here |
-
-In RViz2 you now see two frames in the TF display, `base_link` and `top_link`.
-
-**Make it move:** change `type="fixed"` to `type="continuous"` and add `<axis xyz="0 0 1"/>` inside the joint, so the box can spin around z. Then install `ros-jazzy-joint-state-publisher-gui`, and in the launch file change `package` and `executable` of the first node to `joint_state_publisher_gui`. A window with a slider opens. Drag it to rotate the box.
-
 ---
 
 ## Common errors
@@ -229,9 +195,7 @@ In RViz2 you now see two frames in the TF display, `base_link` and `top_link`.
 | Problem | Fix |
 | --- | --- |
 | RViz2 shows no robot | Fixed Frame must be `base_link`, and the RobotModel display's Description Topic must be `/robot_description` |
-| `No transform from [top_link] to [base_link]` | `robot_state_publisher` isn't running, or the joint's `parent`/`child` names don't match the link names |
 | `Error parsing URDF` or `robot_state_publisher` exits | The XML has a mistake. Check every tag is closed. Run `check_urdf urdf/my_robot.urdf` (`sudo apt install liburdfdom-tools`) |
-| A movable joint shows a warning and its link is missing | `joint_state_publisher` must be running to publish the joint's angle |
 | `file 'display.launch.py' was not found in the share directory` | Check the `data_files` lines in `setup.py`, then rebuild |
 | Changes to the URDF don't show | Rebuild with `colcon build` and launch again. The installed copy is what gets loaded |
 | `Package 'my_robot_description' not found` | Run `source install/setup.bash` in that terminal |
